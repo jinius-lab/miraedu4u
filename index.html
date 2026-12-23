@@ -129,6 +129,10 @@ nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:6p
 .info div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .info dt{font-weight:600}
 form[hidden]{display:none}
+.qr{display:flex;align-items:center;gap:28px;background:#fff;padding:24px;border-radius:4px;text-decoration:none}
+.qr img{display:block;flex:none}
+.qr strong{display:block;font-size:20px;color:var(--blue);margin-bottom:6px}
+.qr:hover strong{text-decoration:underline;text-underline-offset:4px}
 form{background:#fff;padding:34px;border-radius:4px;display:grid;gap:18px}
 label{font-weight:600;display:grid;gap:6px;font-size:16px}
 input,select,textarea{width:100%;border:1px solid #8c9bb8;border-radius:4px;padding:11px 13px;background:#fff;font-weight:400;font-size:17px}
@@ -162,6 +166,7 @@ footer p{margin-top:8px}
  .path{height:180px;margin-top:20px}
  .stage{width:46px;font-size:13px}
  .stage i{width:24px;height:24px}
+ .qr{display:none}
  .fees{columns:1}
  .two,.now{grid-template-columns:1fr}
  .two{gap:40px}
@@ -274,8 +279,9 @@ footer p{margin-top:8px}
   <div>
    <h2>상담 문의</h2>
    <p class="sub" id="ask">학년과 궁금한 점을 적으면 문자 내용이 자동으로 만들어집니다. 내용을 확인하고 직접 보내시면 됩니다.</p>
-   <div class="links" id="social"><a class="btn" id="tel" hidden></a></div>
+   <div class="links" id="social"><a class="btn" href="apply" target="_blank" rel="noopener">상담신청서 작성</a><a class="btn line" id="tel" hidden></a></div>
   </div>
+  <a class="qr" href="apply" target="_blank" rel="noopener"><img src="apply-qr.svg" alt="상담신청서 QR 코드" width="190" height="190"><span><strong>휴대폰으로 신청하기</strong>카메라로 QR을 비추면 상담신청서가 열립니다.</span></a>
   <form id="form">
    <label>학생 학년<select id="grade"><option>초1~3</option><option>초4~6</option><option>중1~2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option><option>졸업생</option></select></label>
    <label>상담받고 싶은 내용<select id="topic"><option>대입컨설팅</option><option>고입컨설팅</option><option>학생부관리</option><option>학습관리</option><option>면접</option><option>자소서</option><option>진로적성상담</option><option>아직 잘 모르겠어요</option></select></label>
@@ -335,7 +341,7 @@ document.querySelectorAll("[data-f]").forEach(el => {
 $("map").href = SITE.map;
 if (!SITE.sms) {
   $("form").hidden = true;
-  $("ask").textContent = "학년과 궁금한 점을 전화나 이메일로 알려 주시면 상담 시간을 정해 드립니다.";
+  $("ask").textContent = "상담신청서를 남기거나 전화, 이메일로 알려 주시면 상담 시간을 정해 드립니다.";
 }
 if (SITE.email) { const m = document.createElement("a"); m.className = "btn line"; m.href = "mailto:" + SITE.email; m.textContent = "이메일 문의"; $("social").append(m); }
 if (SITE.phone) { const t = $("tel"); t.hidden = false; t.href = "tel:" + SITE.phone.replace(/\D/g, ""); t.textContent = "전화 문의 " + SITE.phone; }
